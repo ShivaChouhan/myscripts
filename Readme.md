@@ -421,11 +421,52 @@ Logical operators combine multiple conditions in `if` statements.
 
 *   **`AND` operator (`&&`)**: Both conditions must be true for the overall condition to be true.
     *   Example: `if [[ $age -ge 18 && "$country" == "India" ]]; then echo "You can vote"; else echo "You can't vote"; fi`   
+
+* Example
+
+```bash
+#!/bin/bash
+
+read -p "Input your age : " age
+read -p "Input the country : " country
+
+if [[ $age -gt 18 ]] && [[ $country == "india" ]]
+then
+    echo "You can vote"
+else
+    echo "You can't vote "
+fi
+
+
+Output:
+
+Input your age : 19
+Input the country : india
+You can vote
+
+```
+
 *   **`OR` operator (`||`)**: At least one condition must be true for the overall condition to be true.
     *   Example: `if [[ $age -ge 18 || "$country" == "India" ]]; then echo "You can vote"; else echo "You can't vote"; fi`   
 *   **Ternary Operation (Short Form)**: A concise way to write an `if-else` condition in a single line.
     *   Syntax: `[[ condition ]] && command_if_true || command_if_false`
     *   Example: `[[ $age -ge 18 ]] && echo "Adult" || echo "Minor"`   
+
+* Example
+
+```bash
+#!/bin/bash
+
+age=15
+
+[[ $age -gt 18 ]] && echo "You are adult" || echo "You are minor"
+
+Output:
+
+You are minor
+
+```
+
 
 ---
 
@@ -437,9 +478,44 @@ Loops are used to execute a particular command or block of code repetitively.
 The `for` loop iterates over a list of items or a range of numbers.
 *   **Basic Syntax (Iterating over numbers/strings)**:
     ```bash
-    for i in 1 2 3 4 5; do
+    #!/bin/bash
+
+    for i in 1 2 3 4 5 6 7 8 9 10
+    do
         echo "Number is $i"
     done
+
+    for name in Raju Sham Baburao
+    do 
+        echo "Name is $name"
+    done
+
+    for j in {1..5}
+    do
+        echo "Number is $j"
+    done
+
+    output :
+
+    Number is 1
+    Number is 2
+    Number is 3
+    Number is 4
+    Number is 5
+    Number is 6
+    Number is 7
+    Number is 8
+    Number is 9
+    Number is 10
+    Name is Raju
+    Name is Sham
+    Name is Baburao
+    Number is 1
+    Number is 2
+    Number is 3
+    Number is 4
+    Number is 5
+
     ```   
     *   `i` is a variable that takes each value in the list sequentially.
     *   `do` marks the beginning of the loop's code block, and `done` marks the end.
@@ -449,20 +525,49 @@ The `for` loop iterates over a list of items or a range of numbers.
 *   **Iterating over File Content**: Read each line of a file and process it within a `for` loop.
     *   Example:
         ```bash
-        file="/home/paul/my_scripts/names.txt"
-        for name in $(cat "$file"); do
+        #!/bin/bash
+
+        # Getting values from a file neme.txt
+
+        FILE="/home/ubuntu1/myscripts/names.txt"
+
+        for name in $(cat $FILE)
+        do
             echo "Name is $name"
         done
+
+
+        output:
+        Name is Raju
+        Name is ajay
+        Name is badmass
+        Name is Sham
+        Name is Baburao
+        Name is Paul
+        Name is Alex
+
         ```   
     *   This is useful for processing lists of items (e.g., server names, user lists) stored in a file.
 *   **Iterating over Array Elements**: Process each element of an array using a `for` loop and array indexing.
     *   Example:
         ```bash
-        my_array=(1 2 3 "Hello" "Hi")
-        length=${#my_array[*]}
-        for ((i=0; i<length; i++)); do
-            echo "Value of array: ${my_array[$i]}"
+        #!/bin/bash
+
+        myArray=(1 2 3 hello hi)
+        length=${#myArray[*]}
+
+        for((i=0;i<length;i++))
+        do 
+            echo "Value of array is ${myArray[$i]}"
         done
+
+        output:
+        Value of array is 1
+        Value of array is 2
+        Value of array is 3
+        Value of array is hello
+        Value of array is hi
+
         ```     
     *   Note the double parentheses `(( ))` for arithmetic operations in the loop condition.
 
